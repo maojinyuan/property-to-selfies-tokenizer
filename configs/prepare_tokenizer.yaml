@@ -1,0 +1,30 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - hydra: default
+
+task_name: prepare_tokenizer
+print_config: false
+
+data:
+  csv_path: ${paths.data_dir}/PI1M_with_features.csv
+  selfies_column: SELFIES
+
+tokenizer:
+  source: hf
+  hf_repo_id: mikemayuare/SELFYAPE
+  hf_filename: tokenizer.json
+  hf_local_path: ${paths.root_dir}/external/SELFYAPE/tokenizer.json
+  local_path: ${paths.output_dir}/selfyape/tokenizer.json
+  trained_path: ${paths.output_dir}/pi1m_ape/tokenizer.json
+  max_vocab_size: 5000
+  min_freq_for_merge: 50
+
+diagnostics:
+  max_length: 160
+
+paths:
+  root_dir: ${oc.env:PROJECT_ROOT,${hydra:runtime.cwd}}
+  data_dir: ${paths.root_dir}/data
+  output_dir: ${paths.root_dir}/outputs/tokenizers

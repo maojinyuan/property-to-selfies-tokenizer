@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "property-to-selfies-tokenizer"
+version = "0.1.0"
+description = "Hydra-based tokenizer preparation for property-to-SELFIES training."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "hydra-core>=1.3",
+    "huggingface-hub>=0.20",
+    "numpy>=1.24",
+    "omegaconf>=2.3",
+    "pandas>=2.0",
+    "tqdm>=4.66",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
